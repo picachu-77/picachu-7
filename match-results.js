@@ -22,7 +22,7 @@ function buildMatchResult(event,completedAt){
  resultList(state.tBracket).forEach(function(round,r){resultList(round).forEach(function(match,m){
   games.push(resultGame('tournament',match.id||r+'-'+m,'토너먼트 '+(r+1)+'라운드 · '+(m+1)+'경기',match.t1,match.t2,match.score1,match.score2,{bye:match.bye,winner:match.winner?String(match.winner.id):null}));
  });});
- return {version:1,title:event.title||'대진',place:event.place||'',startAt:event.startAt,endAt:event.endAt,completedAt:completedAt,games:games};
+ return {version:1,title:event.title||'대진',place:event.place||'',startAt:event.startAt,endAt:Number.isFinite(event.endAt)?event.endAt:completedAt,completedAt:completedAt,games:games};
 }
 function resultStandings(games){
  var people=new Map();
@@ -51,7 +51,7 @@ function matchResultsHtml(){
  var records=EVENTS.results||{},ids=Object.keys(records).sort(function(a,b){return (records[b].completedAt||0)-(records[a].completedAt||0);});
  var live={};Object.keys(EVENTS.items).forEach(function(id){if(eventCanOpen(EVENTS.items[id]))live[id]=buildMatchResult(EVENTS.items[id],eventNow());});
  var selected=records[EVENTS.resultId]||live[EVENTS.resultId];
- if(selected)return '<button class="btn gho" data-result-action="list">← 전체 전적</button><section class="card portal-gap"><h1 class="ttl">'+authEscape(selected.title)+'</h1><p>'+authEscape(selected.place)+'</p><p class="sub">'+authEscape(eventTimeLabel(selected.startAt))+' ~ '+authEscape(eventTimeLabel(selected.endAt))+' (한국 시간)</p>'+(records[EVENTS.resultId]?'':'<p class="sub">진행 중인 대진 · 현재 입력된 완료 경기 기준입니다.</p>')+'<h2>이 대진의 선수별 전적</h2>'+resultRankingHtml(resultStandings(selected.games))+'</section><h2>경기별 점수</h2><div class="portal-grid">'+resultGamesHtml(selected.games)+'</div>';
+ if(selected)return '<button class="btn gho" data-result-action="list">← 전체 전적</button><section class="card portal-gap"><h1 class="ttl">'+authEscape(selected.title)+'</h1><p>'+authEscape(selected.place)+'</p><p class="sub">'+authEscape(eventTimeRange(records[EVENTS.resultId]?selected:EVENTS.items[EVENTS.resultId]))+'</p>'+(records[EVENTS.resultId]?'':'<p class="sub">진행 중인 대진 · 현재 입력된 완료 경기 기준입니다.</p>')+'<h2>이 대진의 선수별 전적</h2>'+resultRankingHtml(resultStandings(selected.games))+'</section><h2>경기별 점수</h2><div class="portal-grid">'+resultGamesHtml(selected.games)+'</div>';
  var all=[];ids.forEach(function(id){all=all.concat(resultList(records[id].games));});
  return '<h1 class="ttl">종료된 경기 전적</h1><p class="sub">종료된 일정의 경기 점수와 선수별 순위를 보관합니다. 앞으로 종료되는 경기부터 기록됩니다.</p><section class="card"><h2>보관된 경기 전체 순위</h2>'+resultRankingHtml(resultStandings(all))+'</section><h2>대진별 결과</h2><div class="portal-grid">'+(ids.map(function(id){var record=records[id],count=resultList(record.games).filter(function(game){return game.status==='scored';}).length;return '<section class="card"><h3>'+authEscape(record.title)+'</h3><p>'+authEscape(record.place)+'</p><p class="sub">'+authEscape(eventTimeLabel(record.startAt))+' · 점수 집계 '+count+'경기</p><button class="btn pri" data-result-action="open" data-result-id="'+authEscape(id)+'">점수·순위 보기</button></section>';}).join('')||'<p>아직 보관된 전적이 없습니다. 일정이 종료되면 자동으로 추가됩니다.</p>')+'</div>'+(Object.keys(live).length?'<h2>진행 중인 대진</h2><div class="portal-grid">'+Object.keys(live).map(function(id){var record=live[id];return '<section class="card"><h3>'+authEscape(record.title)+'</h3><p>'+authEscape(record.place)+'</p><button class="btn gho" data-result-action="open" data-result-id="'+authEscape(id)+'">현재 전적 보기</button></section>';}).join('')+'</div>':'');
 }
