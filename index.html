@@ -3694,31 +3694,19 @@ function act(a,d){
   else if(a==='arriveLate'){
     var ln=d.n;
     if(!ln) return;
-    delete S.lateArrivals[ln];
-    var keptMatches=S.matches.filter(function(m){return m.done||m.inProgress;});
-    var maxBlock=0;
-    for(var i=0;i<keptMatches.length;i++) if(keptMatches[i].blockNum>maxBlock) maxBlock=keptMatches[i].blockNum;
-    var keptIds={};
-    for(var i=0;i<keptMatches.length;i++){keptIds[keptMatches[i].t1]=true;keptIds[keptMatches[i].t2]=true;}
-    var keptTeams=[];
-    for(var i=0;i<S.teams.length;i++) if(keptIds[S.teams[i].id]) keptTeams.push(S.teams[i]);
-    var remainSets=Math.max(1,S.numGames-maxBlock);
-    var origGames=S.numGames;
-    S.numGames=remainSets;
-    var kindLeft=S.kindOn?kindRemaining(keptMatches):null;
-    if(kindLeft) remainSets=kindTotal(kindLeft);
-    var rot=mkSchedule(kindLeft);
-    S.numGames=origGames;
-    var tidOff=keptTeams.length>0?Math.max.apply(null,keptTeams.map(function(t){return t.id;}))+1:0;
-    var midOff=keptMatches.length>0?Math.max.apply(null,keptMatches.map(function(m){return m.id;}))+1:0;
-    for(var i=0;i<rot.teams.length;i++) rot.teams[i].id+=tidOff;
-    for(var i=0;i<rot.matches.length;i++){rot.matches[i].id+=midOff;rot.matches[i].t1+=tidOff;rot.matches[i].t2+=tidOff;rot.matches[i].blockNum+=maxBlock;}
-    for(var i=0;i<rot.blockInfo.length;i++) rot.blockInfo[i].blockNum+=maxBlock;
-    S.teams=keptTeams.concat(rot.teams);
-    S.matches=keptMatches.concat(rot.matches);
-    S.blockInfo=S.blockInfo.filter(function(b){return b.blockNum<=maxBlock;}).concat(rot.blockInfo);
+    var left=applyLateArrivals([ln]);
     fbSaveSession();render();
-    toast('✅ '+ln+' 도착! 남은 '+remainSets+'게임에 반영됐어요');
+    toast('✅ '+ln+' 도착! 남은 '+left+'게임에 반영됐어요');
+  }
+  else if(a==='applylate'){
+    // 참석자 화면: 늦참으로 표시한 사람 전원을 한 번에 합류시킨다
+    var lateNames=getLateArrivals().map(function(p){return p.name;});
+    if(!lateNames.length){toast('늦참으로 표시한 사람이 없어요');return;}
+    if(!S.matches.length){toast('먼저 대진표를 만들어 주세요');return;}
+    var left2=applyLateArrivals(lateNames);
+    S.mStep=2;S.swapSel=null;
+    fbSaveSession();render();
+    toast('✅ '+lateNames.length+'명 합류! 남은 '+left2+'게임에 반영됐어요');
   }
   else if(a==='grpall'){
     var gv=parseInt(d.v);
@@ -3816,6 +3804,34 @@ function act(a,d){
   }
 }
 
+// 늦참 합류 — 끝났거나 진행 중인 경기는 그대로 두고, 남은 게임만 합류한 사람까지 넣어 다시 짠다.
+// '✅ 도착!'(한 명)과 '늦참 반영하기'(전원)가 함께 쓴다. 다시 짠 게임 수를 돌려준다.
+function applyLateArrivals(names){
+  for(var ni=0;ni<names.length;ni++) delete S.lateArrivals[names[ni]];
+    var keptMatches=S.matches.filter(function(m){return m.done||m.inProgress;});
+    var maxBlock=0;
+    for(var i=0;i<keptMatches.length;i++) if(keptMatches[i].blockNum>maxBlock) maxBlock=keptMatches[i].blockNum;
+    var keptIds={};
+    for(var i=0;i<keptMatches.length;i++){keptIds[keptMatches[i].t1]=true;keptIds[keptMatches[i].t2]=true;}
+    var keptTeams=[];
+    for(var i=0;i<S.teams.length;i++) if(keptIds[S.teams[i].id]) keptTeams.push(S.teams[i]);
+    var remainSets=Math.max(1,S.numGames-maxBlock);
+    var origGames=S.numGames;
+    S.numGames=remainSets;
+    var kindLeft=S.kindOn?kindRemaining(keptMatches):null;
+    if(kindLeft) remainSets=kindTotal(kindLeft);
+    var rot=mkSchedule(kindLeft);
+    S.numGames=origGames;
+    var tidOff=keptTeams.length>0?Math.max.apply(null,keptTeams.map(function(t){return t.id;}))+1:0;
+    var midOff=keptMatches.length>0?Math.max.apply(null,keptMatches.map(function(m){return m.id;}))+1:0;
+    for(var i=0;i<rot.teams.length;i++) rot.teams[i].id+=tidOff;
+    for(var i=0;i<rot.matches.length;i++){rot.matches[i].id+=midOff;rot.matches[i].t1+=tidOff;rot.matches[i].t2+=tidOff;rot.matches[i].blockNum+=maxBlock;}
+    for(var i=0;i<rot.blockInfo.length;i++) rot.blockInfo[i].blockNum+=maxBlock;
+    S.teams=keptTeams.concat(rot.teams);
+    S.matches=keptMatches.concat(rot.matches);
+    S.blockInfo=S.blockInfo.filter(function(b){return b.blockNum<=maxBlock;}).concat(rot.blockInfo);
+  return remainSets;
+}
 // ── 클릭 이벤트 ──────────────────────────────────────────────────
 document.addEventListener('click',function(e){
   // 가장 가까운 data-a 요소부터 처리 (pgrp 버튼이 tog 보다 우선)
