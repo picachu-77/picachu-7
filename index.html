@@ -447,6 +447,55 @@ input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .account-bar{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-bottom:12px}
 .account-bar span{min-width:0;overflow-wrap:anywhere;font-size:var(--fs-sm);color:var(--ink-2)}
 .account-bar .btn{flex-shrink:0}
+
+/* ── 게임 구성 (혼복·남복·여복) ── */
+body{--mix:#B29BF2;--mix-soft:rgba(178,155,242,.16);--men:#6DB6F2;--men-soft:rgba(109,182,242,.15);--wom:#F28BC0;--wom-soft:rgba(242,139,192,.15)}
+body.light{--mix:#6A4BB5;--mix-soft:#EEE9F8;--men:#1F6FB2;--men-soft:#E3EFF9;--wom:#B23A78;--wom-soft:#F8E6EF}
+.kind-sub{color:var(--ink-2);font-size:var(--fs-sm);margin:0 0 12px}
+.kbox{background:var(--surface-2);border-radius:var(--r-m);padding:14px;margin-bottom:12px}
+.kbox .lbl{margin-bottom:10px}
+.kchip{display:inline-flex;align-items:center;font-size:var(--fs-xs);font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.k-mix{background:var(--mix-soft);color:var(--mix)}
+.k-men{background:var(--men-soft);color:var(--men)}
+.k-wom{background:var(--wom-soft);color:var(--wom)}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.kinds{grid-template-columns:1fr}}
+.kind{border:1px solid var(--line-1);border-radius:var(--r-m);padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.kind-hd{display:flex;align-items:center;gap:8px}
+.kind-rule{font-size:var(--fs-xs);color:var(--ink-3)}
+.kstep{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kstep button{width:var(--tap);height:var(--tap);border-radius:var(--r-s);background:var(--surface-2);border:1px solid var(--line-1);font-size:22px;font-weight:700}
+.kstep button:disabled{opacity:.35;cursor:not-allowed}
+.kstep output{font-family:var(--font-num);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.kstep small{font-size:var(--fs-sm);color:var(--ink-3);font-weight:700;margin-left:2px}
+.ktotal{margin-top:10px;font-size:var(--fs-sm);color:var(--ink-2)}
+.ktotal b{font-family:var(--font-num);font-size:18px;color:var(--ink-1)}
+.kseg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.kbox .kseg{margin-bottom:0}
+.kseg button{flex:1 1 150px;min-height:var(--tap);padding:10px 12px;border-radius:var(--r-s);border:1px solid var(--line-1);background:var(--surface);font-weight:700;font-size:var(--fs-md);text-align:left}
+.kseg button small{display:block;font-weight:500;font-size:var(--fs-xs);color:var(--ink-3)}
+.kseg button[aria-pressed="true"]{border-color:var(--court);background:var(--court-soft);color:var(--court)}
+.ktabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ktab{padding:8px 14px;border-radius:999px;border:1px solid var(--line-1);background:var(--surface);font-weight:700;min-height:40px}
+.ktab .cnt{font-family:var(--font-num);font-size:var(--fs-sm)}
+.ktab.t-mix[aria-selected="true"]{color:var(--mix);background:var(--mix-soft);border-color:var(--mix)}
+.ktab.t-men[aria-selected="true"]{color:var(--men);background:var(--men-soft);border-color:var(--men)}
+.ktab.t-wom[aria-selected="true"]{color:var(--wom);background:var(--wom-soft);border-color:var(--wom)}
+.kpool-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:var(--fs-md)}
+.klinks{display:flex;gap:6px}
+.kpeople{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.kperson{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:var(--r-s);border:1px solid var(--line-1);background:var(--surface);min-height:var(--tap);min-width:0;text-align:left}
+.kperson[aria-pressed="true"]{border-color:var(--court);background:var(--court-soft)}
+.kbox-ck{width:20px;height:20px;border-radius:6px;border:2px solid var(--line-1);flex:0 0 auto;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--court-ink)}
+.kperson[aria-pressed="true"] .kbox-ck{background:var(--court);border-color:var(--court)}
+.knm{font-weight:700;flex:1;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.kg{font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;flex:0 0 auto}
+.klv{font-family:var(--font-num);font-size:12px;font-weight:800;color:var(--ink-3);flex:0 0 auto;min-width:2ch}
+.kwarn{padding:10px 12px;border-radius:var(--r-s);font-size:var(--fs-sm);font-weight:600}
+.kwarn.bad{background:var(--flag-soft);color:var(--flag)}
+.kwarn.ok{background:var(--court-soft);color:var(--court)}
+.court-top .kchip{margin-left:auto}
+.court-top .kchip+.court-state{margin-left:6px}
 </style>
 <link rel="stylesheet" href="club-auth.css">
 </head>
@@ -522,7 +571,7 @@ var S={
   rEditIdx:-1, rEditName:'', rEditGender:'남', rEditLevel:'C',
   rShowGrade:false, rSelectMode:false, rSelected:{}, rSearch:'', showGuide:false,
   // 매치
-  mStep:1,       // 1:참석자선택 2:팀구성 3:대진표 4:순위
+  mStep:1,       // 1:참석자 4:게임 구성 2:대진표 3:전적 (화면 순서: 1→4→2→3)
   selected:{},      // {이름: true}
   attendSearch:'',  // 참석자 검색어
   playerGroups:{},  // {이름: 1 or 2} — 참석자 그룹 배정
@@ -539,6 +588,12 @@ var S={
   restCount:{},  // {이름: 쉰 횟수} — 세션 내 누적
   lateArrivals:{}, // {이름: true} — 늦게 오는 사람
   swapSel:null, // 대진 조정: 첫 번째로 선택(탭)한 선수 키
+  // ── 게임 구성 (혼복·남복·여복) ──
+  kindOn:false,                  // true: 종류별 게임 수를 정해서 짠다 / false: 성별 상관없이 (기존)
+  kindN:{mix:0,men:0,wom:0},     // 종류별 게임(경기) 수
+  kindOff:{mix:{},men:{},wom:{}}, // {이름:true} — 그 종류에서 체크를 뺀 사람
+  kindTab:'mix',                 // 멤버 고르기에서 보고 있는 종류
+  kindOrder:'mix',               // 게임 순서: mix 골고루 | mixfirst 혼복 먼저 | menfirst 남복·여복 먼저
   // ── 전적 ──
   recView:'today',  // 'today'=오늘 전적 | 'career'=누적 전적
   career:{},        // {이름:{w,l,g,pf,pa}} — 누적 전적 (Firebase 'stats')
@@ -597,6 +652,7 @@ function fbSaveSession(){
     standby:S.standby, restCount:S.restCount, history:S.history,
     dup:S.dup, mStep:S.mStep, groupNames:S.groupNames, groupMode:S.groupMode,
     lateArrivals:S.lateArrivals, statsSaved:S.statsSaved,
+    kindOn:S.kindOn, kindN:S.kindN, kindOff:S.kindOff, kindOrder:S.kindOrder,
     tSelected:S.tSelected, tTeams:S.tTeams, tBracket:S.tBracket, tStep:S.tStep
   };
   return eventSessionSave(session);
@@ -681,6 +737,14 @@ function showRestoreDialog(d){
   };
 }
 
+// 게임 구성 설정 불러오기 — 빈 칸은 Firebase에 저장되지 않으므로 기본값으로 채운다
+function restoreKindState(d){
+  d=d||{};var n=d.kindN||{},off=d.kindOff||{};
+  S.kindOn=!!d.kindOn;
+  S.kindN={mix:n.mix||0,men:n.men||0,wom:n.wom||0};
+  S.kindOff={mix:off.mix||{},men:off.men||{},wom:off.wom||{}};
+  S.kindOrder=d.kindOrder||'mix';
+}
 function restoreSession(d){
   S.teams=d.teams; S.matches=d.matches||[]; S.blockInfo=d.blockInfo||[];
   S.round=d.round||1; S.pairMode=d.pairMode||'random';
@@ -693,6 +757,7 @@ function restoreSession(d){
   if(d.groupNames&&Array.isArray(d.groupNames)) S.groupNames=d.groupNames;
   if(d.groupMode) S.groupMode=d.groupMode;
   if(d.lateArrivals) S.lateArrivals=d.lateArrivals;
+  restoreKindState(d);
   if(d.tSelected) S.tSelected=d.tSelected;
   if(d.tTeams) S.tTeams=d.tTeams;
   if(d.tBracket) S.tBracket=d.tBracket;
@@ -1261,6 +1326,168 @@ function mkRotationSchedule(){
   return{teams:allTeams,matches:allMatches,blockInfo:blockInfo};
 }
 
+// ══════════════════════════════════════════════════════════════════
+// 게임 구성 — 혼복·남복·여복 게임 수를 정해서 짜기
+// 한 '경기'는 코트 하나에서 하는 4명짜리 게임. 코트 수만큼 한 번에 진행한다.
+// 종류마다 체크한 사람만 나가고, 그 안에서 출전 횟수를 고르게 맞춘다.
+// 팀 구성 방식(랜덤·밸런스·수준별·사제·순환)은 각 경기 안에서 그대로 적용한다.
+// ══════════════════════════════════════════════════════════════════
+var KINDS=[
+  {key:'mix',lb:'혼복',rule:'남1·여1 한 팀'},
+  {key:'men',lb:'남복',rule:'남자 4명'},
+  {key:'wom',lb:'여복',rule:'여자 4명'}
+];
+var KIND_MAX=30;
+function kindLabel(k){for(var i=0;i<KINDS.length;i++)if(KINDS[i].key===k)return KINDS[i].lb;return '';}
+function pGender(p){return p&&p.gender==='여'?'여':'남';}
+// 그 종류에 나갈 수 있는 사람 (성별 기준) — 늦참 포함
+function kindEligible(k,ps){
+  ps=ps||getSelectedAll();
+  return ps.filter(function(p){return k==='mix'?true:k==='men'?pGender(p)==='남':pGender(p)==='여';});
+}
+// 그 종류에 체크된 사람
+function kindPicked(k,ps){
+  var off=(S.kindOff&&S.kindOff[k])||{};
+  return kindEligible(k,ps).filter(function(p){return !off[p.name];});
+}
+function kindTotal(n){n=n||S.kindN||{};return (n.mix||0)+(n.men||0)+(n.wom||0);}
+// 체크한 사람이 모자라면 이유를, 괜찮으면 '' 를 돌려준다
+function kindShortage(k,n){
+  n=n||S.kindN||{};
+  if(!n[k]) return '';
+  var ps=kindPicked(k),m=0,w=0;
+  for(var i=0;i<ps.length;i++){if(pGender(ps[i])==='여')w++;else m++;}
+  if(k==='mix'&&(m<2||w<2)) return '혼복은 남자 2명·여자 2명 이상 체크해야 해요 (지금 남 '+m+' · 여 '+w+')';
+  if(k==='men'&&m<4) return '남복은 남자 4명 이상 체크해야 해요 (지금 '+m+'명)';
+  if(k==='wom'&&w<4) return '여복은 여자 4명 이상 체크해야 해요 (지금 '+w+'명)';
+  return '';
+}
+function kindProblems(){
+  var out=[];
+  if(kindTotal()<1) out.push('혼복·남복·여복 중 한 가지 이상 게임 수를 정해 주세요');
+  for(var i=0;i<KINDS.length;i++){var s=kindShortage(KINDS[i].key);if(s)out.push(s);}
+  return out;
+}
+// 게임 순서: 골고루 섞기 / 혼복 먼저 / 남복·여복 먼저
+function kindSequence(n){
+  var c={mix:n.mix||0,men:n.men||0,wom:n.wom||0},seq=[],i;
+  function push(order){order.forEach(function(k){for(var j=0;j<c[k];j++)seq.push(k);});}
+  if(S.kindOrder==='mixfirst') push(['mix','men','wom']);
+  else if(S.kindOrder==='menfirst') push(['men','wom','mix']);
+  else {
+    var tot=c.mix+c.men+c.wom,done={mix:0,men:0,wom:0};
+    for(i=0;i<tot;i++){
+      var best=null,bv=-1;
+      ['mix','men','wom'].forEach(function(k){if(done[k]>=c[k])return;var v=(c[k]-done[k])/c[k];if(v>bv){bv=v;best=k;}});
+      seq.push(best);done[best]++;
+    }
+  }
+  return seq;
+}
+// 혼복·남복·여복 대진 만들기. counts를 주면 그 수만큼(늦참 도착 후 남은 게임용)
+function mkKindSchedule(counts){
+  counts=counts||S.kindN;
+  var ps=getSelected(); // 늦참 제외
+  var nc=Math.max(1,S.numCourts||1);
+  var playCount={},lastPlayed={},pairCount={},meet={},kindCount={};
+  ps.forEach(function(p){playCount[p.name]=0;lastPlayed[p.name]=-1;kindCount[p.name]={mix:0,men:0,wom:0};});
+  function key(a,b){return [a.name,b.name].sort().join('||');}
+  function inPool(k){var picked=kindPicked(k,ps),set={};picked.forEach(function(p){set[p.name]=true;});return ps.filter(function(p){return set[p.name];});}
+  var pools={mix:inPool('mix'),men:inPool('men'),wom:inPool('wom')};
+  // 출전 순서: 적게 뛴 사람 → 3게임 이상 쉰 사람 → 오래 쉰 사람 → 무작위
+  function fairSort(list,b){
+    return list.map(function(p){return {p:p,r:Math.random()};}).sort(function(x,y){
+      var a=x.p,c=y.p,ca=playCount[a.name],cb=playCount[c.name];
+      if(ca!==cb) return ca-cb;
+      var ga=b-1-lastPlayed[a.name],gb=b-1-lastPlayed[c.name];
+      var ha=ga>=3?0:1,hb=gb>=3?0:1;
+      if(ha!==hb) return ha-hb;
+      if(lastPlayed[a.name]!==lastPlayed[c.name]) return lastPlayed[a.name]-lastPlayed[c.name];
+      return x.r-y.r;
+    }).map(function(x){return x.p;});
+  }
+  // n명 고르기 — 수준별은 출전 횟수가 같은 사람들 중에서 등급이 가까운 사람끼리
+  // (덜 뛴 사람은 반드시 넣고, 남는 자리만 등급으로 고른다 → 공평성이 먼저)
+  function pick(list,n,b,mode,anchor){
+    var s=fairSort(list,b);
+    if(s.length<n) return null;
+    if(mode!=='sameclose'&&mode!=='samewide') return s.slice(0,n);
+    var cut=playCount[s[n-1].name];
+    var must=s.filter(function(p){return playCount[p.name]<cut;});
+    var opt=s.filter(function(p){return playCount[p.name]===cut;});
+    var lead=anchor!==undefined?anchor
+      :must.length?must.reduce(function(t,p){return t+lsc(p);},0)/must.length
+      :lsc(opt[mode==='samewide'?Math.floor(Math.random()*opt.length):0]);
+    opt.sort(function(a,c){return Math.abs(lsc(a)-lead)-Math.abs(lsc(c)-lead)+(mode==='samewide'?Math.random()-.5:0);});
+    return must.concat(opt.slice(0,n-must.length));
+  }
+  function partnerPen(t){return (pairCount[key(t[0],t[1])]||0);}
+  function meetPen(A,B){var s=0;A.forEach(function(a){B.forEach(function(c){s+=(meet[key(a,c)]||0);});});return s;}
+  function sum(t){return lsc(t[0])+lsc(t[1]);}
+  // 방식에 맞는 팀 나누기 (같은 파트너 반복은 늘 크게 피한다)
+  function choose(opts,mode){
+    var best=null,bs=Infinity;
+    opts.forEach(function(o){
+      var A=o[0],B=o[1],s=(partnerPen(A)+partnerPen(B))*100;
+      if(mode==='mentor') s-=Math.abs(lsc(A[0])-lsc(A[1]))+Math.abs(lsc(B[0])-lsc(B[1]));
+      else if(mode==='random') s+=meetPen(A,B)*2+Math.random();
+      else s+=Math.abs(sum(A)-sum(B))*3+meetPen(A,B);
+      if(s<bs){bs=s;best=o;}
+    });
+    return best;
+  }
+  function buildGame(k,free,b,mode){
+    var hi=function(a,c){return lsc(c)-lsc(a);};
+    if(k==='mix'){
+      var men=free.filter(function(p){return pGender(p)==='남';}),wom=free.filter(function(p){return pGender(p)==='여';});
+      var m=pick(men,2,b,mode);if(!m) return null;
+      var w=pick(wom,2,b,mode,(lsc(m[0])+lsc(m[1]))/2);if(!w) return null;
+      m.sort(hi);w.sort(hi);
+      return choose([[[m[0],w[0]],[m[1],w[1]]],[[m[0],w[1]],[m[1],w[0]]]],mode);
+    }
+    var f=pick(free,4,b,mode);if(!f) return null;
+    f.sort(hi);
+    return choose([[[f[0],f[3]],[f[1],f[2]]],[[f[0],f[2]],[f[1],f[3]]],[[f[0],f[1]],[f[2],f[3]]]],mode);
+  }
+  var pending=kindSequence(counts||{}),teams=[],matches=[],blockInfo=[],teamId=0,matchId=0;
+  for(var b=0;pending.length&&b<200;b++){
+    var mode=S.pairMode==='cycle'?getCycleMode(b):S.pairMode;
+    var busy={},court=0,made=0;
+    while(court<nc){
+      var placed=false;
+      for(var pi=0;pi<pending.length;pi++){
+        var k=pending[pi];
+        var free=pools[k].filter(function(p){return !busy[p.name];});
+        var g=buildGame(k,free,b,mode);
+        if(!g) continue;
+        court++;made++;pending.splice(pi,1);placed=true;
+        var ids=[];
+        g.forEach(function(t){
+          pairCount[key(t[0],t[1])]=(pairCount[key(t[0],t[1])]||0)+1;
+          t.forEach(function(p){busy[p.name]=true;playCount[p.name]++;lastPlayed[p.name]=b;kindCount[p.name][k]++;});
+          teams.push({id:teamId,p1:t[0],p2:t[1],blockNum:b+1,kind:k});ids.push(teamId++);
+        });
+        g[0].forEach(function(a){g[1].forEach(function(c){meet[key(a,c)]=(meet[key(a,c)]||0)+1;});});
+        matches.push({id:matchId++,t1:ids[0],t2:ids[1],blockNum:b+1,court:court,kind:k});
+        break;
+      }
+      if(!placed) break;
+    }
+    if(!made){break;}
+    var resting=ps.filter(function(p){return !busy[p.name];});
+    blockInfo.push({blockNum:b+1,standby:null,dup:false,skip:false,modeLabel:S.pairMode==='cycle'?getCycleLabel(b):'',resting:resting});
+  }
+  return {teams:teams,matches:matches,blockInfo:blockInfo,left:pending.length};
+}
+// 대진표 만들기 — 게임 구성 켜짐/꺼짐에 따라
+function mkSchedule(counts){return S.kindOn?mkKindSchedule(counts):mkRotationSchedule();}
+// 남은 종류별 게임 수 (완료·진행 중인 경기를 뺀 수)
+function kindRemaining(kept){
+  var left={mix:S.kindN.mix||0,men:S.kindN.men||0,wom:S.kindN.wom||0};
+  kept.forEach(function(m){if(m.kind&&left[m.kind]>0)left[m.kind]--;});
+  return left;
+}
+
 function mkMatches(ts){
   var all=[],id=0,i,j;
   // 팀 ID → 팀 객체 빠른 조회
@@ -1296,7 +1523,7 @@ function copyResults(){
     if(S.matchMode==='rotation'&&m.blockNum!==curBlock){curBlock=m.blockNum;lines.push('[ 게임 '+curBlock+' ]');}
     // 점수가 있으면 결과까지 함께 (승리 팀에 ✅)
     var w=matchWinner(m);
-    var l1=t1.p1.name+' & '+t1.p2.name, l2=t2.p1.name+' & '+t2.p2.name;
+    var l1=(m.kind?'['+kindLabel(m.kind)+'] ':'')+t1.p1.name+' & '+t1.p2.name, l2=t2.p1.name+' & '+t2.p2.name;
     if(w){
       lines.push((i+1)+'게임  '+(w==='a'?'✅ ':'')+l1+'  '+m.s1+' : '+m.s2+'  '+(w==='b'?'✅ ':'')+l2);
     } else {
@@ -1659,16 +1886,18 @@ function gBtnsHtml(cur,dataA){
 
 // 스텝바
 function stepBar(){
-  var lb=['참석자','대진표','전적'],out='<div class="sbar">';
+  // 화면 순서: 참석자(1) → 게임 구성(4) → 대진표(2) → 전적(3)
+  var order=[1,4,2,3],lb=['참석자','게임 구성','대진표','전적'],out='<div class="sbar">';
   var hasMatches=S.matches.length>0;
+  var cur=order.indexOf(S.mStep);
   for(var i=0;i<lb.length;i++){
-    var n=i+1,ac=n===S.mStep,dn=n<S.mStep;
-    // 대진표가 있으면 스텝을 눌러서 바로 이동 가능
-    var clickable=hasMatches||n===1;
+    var n=order[i],ac=i===cur,dn=i<cur;
+    // 대진표가 있으면 스텝을 눌러서 바로 이동 가능 (게임 구성은 언제든)
+    var clickable=hasMatches||n===1||n===4;
     out+='<div class="sdot-wrap"'+(clickable?' data-a="mgoto" data-v="'+n+'" style="cursor:pointer"':'')+'>'
       +'<div class="sdot '+(dn?'done':ac?'active':'idle')+'">'+(dn?'✓':n)+'</div>'
       +'<span class="slabel '+(ac?'active':'idle')+'">'+lb[i]+'</span></div>';
-    if(i<lb.length-1) out+='<div class="sline '+(i+1<S.mStep?'done':'idle')+'"></div>';
+    if(i<lb.length-1) out+='<div class="sline '+(i<cur?'done':'idle')+'"></div>';
   }
   return out+'</div>';
 }
@@ -1845,17 +2074,10 @@ function mStep1Html(){
   var out='<div class="ttl">오늘 참석자</div>'
     // ── 코트·게임 설정 카드 ──
     +'<div style="background:var(--surface-2);border-radius:var(--r-m);padding:14px;margin-bottom:14px">'
-      +'<div class="num-row">'
-        // 코트 수
-        +'<div>'
-          +'<div class="lbl">🏟️ 코트 수</div>'
-          +'<input id="inp-nc" class="inp" type="number" min="1" max="10" inputmode="numeric" placeholder="몇 코트?" value="'+(S.numCourts>0?S.numCourts:'')+'" style="font-size:var(--fs-xl);font-weight:800;text-align:center">'
-        +'</div>'
-        // 게임 수
-        +'<div>'
-          +'<div class="lbl">🎮 게임 수</div>'
-          +'<input id="inp-ng" class="inp" type="number" min="1" inputmode="numeric" placeholder="몇 게임?" value="'+(S.numGames>0?S.numGames:'')+'" style="font-size:var(--fs-xl);font-weight:800;text-align:center">'
-        +'</div>'
+      // 코트 수 (게임 수는 다음 단계 '게임 구성'에서 정한다)
+      +'<div>'
+        +'<div class="lbl">🏟️ 코트 수</div>'
+        +'<input id="inp-nc" class="inp" type="number" min="1" max="10" inputmode="numeric" placeholder="몇 코트?" value="'+(S.numCourts>0?S.numCourts:'')+'" style="font-size:var(--fs-xl);font-weight:800;text-align:center">'
       +'</div>'
     +'</div>'
     // 검색
@@ -1942,7 +2164,7 @@ function mStep1Html(){
         +'<div style="font-size:18px;font-weight:800;color:var(--lime);line-height:1.1">'+selCount+'<span style="font-size:13px;font-weight:600">명</span></div>'
         +'<div style="font-size:10px;color:var(--muted)">선택됨'+(lateCount?' (늦참 '+lateCount+')':'')+'</div>'
       +'</div>'
-      +'<button class="btn pri" data-a="mg2" '+(enough?'':'disabled')+' style="flex:1;margin:0">대진표 생성 →</button>'
+      +'<button class="btn pri" data-a="mg2" '+(enough?'':'disabled')+' style="flex:1;margin:0">게임 구성 →</button>'
     +'</div>'
   +'</div>';
   return out;
@@ -2129,7 +2351,7 @@ function calcFairness(){
   out.blocks=blocks.length;
 
   // 게임별 출전자 + 파트너 조합 횟수
-  var playedIn={},partner={};
+  var playedIn={},partner={},kindBy={};
   for(var bi=0;bi<blocks.length;bi++) playedIn[blocks[bi]]={};
   for(var mi=0;mi<S.matches.length;mi++){
     var m=S.matches[mi],bn=m.blockNum||0;
@@ -2140,6 +2362,7 @@ function calcFairness(){
       if(playedIn[bn]){playedIn[bn][t.p1.name]=true;playedIn[bn][t.p2.name]=true;}
       var key=pk(t.p1,t.p2);
       partner[key]=(partner[key]||0)+1;
+      if(m.kind){[t.p1.name,t.p2.name].forEach(function(nm){kindBy[nm]=kindBy[nm]||{mix:0,men:0,wom:0};kindBy[nm][m.kind]++;});}
     }
   }
 
@@ -2150,7 +2373,7 @@ function calcFairness(){
       if(playedIn[blocks[b2]][nm]){g++;cp++;cr=0;if(cp>mp)mp=cp;}
       else {r++;cr++;cp=0;if(cr>mr)mr=cr;}
     }
-    out.rows.push({name:nm,games:g,rests:r,maxPlay:mp,maxRest:mr});
+    out.rows.push({name:nm,games:g,rests:r,maxPlay:mp,maxRest:mr,kinds:kindBy[nm]||null});
   }
   if(out.rows.length===0) return out;
 
@@ -2248,7 +2471,8 @@ function fairnessHtml(){
     body+='<div class="fair-row">'
       +'<div class="fair-name">'+r.name+'</div>'
       +'<div class="fair-bar"><div class="fair-fill" style="width:'+pct+'%;background:'+col+';opacity:'+op+'"></div></div>'
-      +'<div class="fair-num"><b style="color:var(--white)">'+r.games+'</b>게임 · 쉼'+r.rests+flags+'</div>'
+      +'<div class="fair-num"><b style="color:var(--white)">'+r.games+'</b>게임 · 쉼'+r.rests+flags
+        +(r.kinds?'<div style="font-size:11px;color:var(--muted)">혼복 '+r.kinds.mix+' · 남복 '+r.kinds.men+' · 여복 '+r.kinds.wom+'</div>':'')+'</div>'
       +'</div>';
   }
 
@@ -2265,6 +2489,90 @@ function fairnessHtml(){
   body+='</div>';
 
   return '<div style="border:1px solid var(--border);border-radius:12px;background:var(--fbox-bg);margin-bottom:12px">'+head+body+'</div>';
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 탭 2: 매치 — 게임 구성 (참석자 다음, 대진표 앞)
+// ══════════════════════════════════════════════════════════════════
+function kindChip(k){return k?'<span class="kchip k-'+k+'">'+kindLabel(k)+'</span>':'';}
+function mStep4Html(){
+  var all=getSelectedAll(),m=0,w=0;
+  for(var i=0;i<all.length;i++){if(pGender(all[i])==='여')w++;else m++;}
+  var nc=Math.max(1,S.numCourts||1);
+  var out='<div class="ttl">게임 구성</div>'
+    +'<p class="kind-sub">오늘 참석자 '+all.length+'명 (남 '+m+' · 여 '+w+') · 코트 '+nc+'면</p>'
+    +'<div class="kseg" role="group" aria-label="게임 구성 방식">'
+      +'<button data-a="kon" data-v="0" aria-pressed="'+(!S.kindOn)+'">성별 상관없이<small>지금처럼 게임 수만 정하기</small></button>'
+      +'<button data-a="kon" data-v="1" aria-pressed="'+(!!S.kindOn)+'">혼복·남복·여복 정하기<small>종류별 게임 수와 멤버 정하기</small></button>'
+    +'</div>';
+
+  if(!S.kindOn){
+    out+='<div class="kbox">'
+      +'<div class="lbl">🎮 게임 수</div>'
+      +'<input id="inp-ng" class="inp" type="number" min="1" inputmode="numeric" placeholder="몇 게임?" value="'+(S.numGames>0?S.numGames:'')+'" style="font-size:var(--fs-xl);font-weight:800;text-align:center">'
+      +'<p class="kind-sub" style="margin:8px 0 0">게임 한 번에 코트 '+nc+'면이 동시에 진행돼요.</p>'
+      +'</div>';
+  } else {
+    // ── 종류별 게임 수 ──
+    var kinds='';
+    for(var ki=0;ki<KINDS.length;ki++){
+      var K=KINDS[ki],n=S.kindN[K.key]||0;
+      kinds+='<div class="kind">'
+        +'<div class="kind-hd">'+kindChip(K.key)+'<span class="kind-rule">'+K.rule+'</span></div>'
+        +'<div class="kstep">'
+          +'<button data-a="kinc" data-k="'+K.key+'" data-v="-1" aria-label="'+K.lb+' 한 게임 빼기"'+(n<=0?' disabled':'')+'>−</button>'
+          +'<div><output>'+n+'</output><small>게임</small></div>'
+          +'<button data-a="kinc" data-k="'+K.key+'" data-v="1" aria-label="'+K.lb+' 한 게임 더하기"'+(n>=KIND_MAX?' disabled':'')+'>+</button>'
+        +'</div></div>';
+    }
+    var tot=kindTotal();
+    out+='<div class="kbox">'
+      +'<div class="lbl">게임 종류별로 몇 게임?</div>'
+      +'<div class="kinds">'+kinds+'</div>'
+      +'<div class="ktotal">총 <b>'+tot+'</b>게임'+(tot?' · 코트 '+nc+'면에서 <b>'+Math.ceil(tot/nc)+'</b>번 돌아가요':'')+'</div>'
+      +'</div>';
+
+    // ── 멤버 미리 고르기 ──
+    var tab=S.kindTab||'mix',tabs='';
+    for(var ti=0;ti<KINDS.length;ti++){
+      var T=KINDS[ti];
+      tabs+='<button class="ktab t-'+T.key+'" role="tab" data-a="ktab" data-v="'+T.key+'" aria-selected="'+(tab===T.key)+'">'+T.lb+' <span class="cnt">'+kindPicked(T.key).length+'명</span></button>';
+    }
+    var el=kindEligible(tab),off=S.kindOff[tab]||{},people='';
+    for(var pi=0;pi<el.length;pi++){
+      var p=el[pi],on=!off[p.name];
+      people+='<button class="kperson" data-a="kpick" data-n="'+p.name+'" aria-pressed="'+on+'">'
+        +'<span class="kbox-ck">'+(on?'✓':'')+'</span><span class="knm">'+p.name+'</span><span class="kg '+(pGender(p)==='여'?'k-wom':'k-men')+'">'+pGender(p)+'</span><span class="klv">'+p.level+'</span></button>';
+    }
+    var sh=kindShortage(tab),nTab=S.kindN[tab]||0;
+    var poolMsg=!el.length?'<div class="kwarn bad">이 종류에 나갈 수 있는 참석자가 없어요</div>'
+      :sh?'<div class="kwarn bad">⚠️ '+sh+'</div>'
+      :nTab?'<div class="kwarn ok">✅ '+kindLabel(tab)+' '+nTab+'게임을 짤 수 있어요</div>'
+      :'<div class="kwarn ok">'+kindLabel(tab)+'은 0게임이라 이번 대진에 넣지 않아요</div>';
+    out+='<div class="kbox">'
+      +'<div class="lbl">누가 나갈지 미리 고르기</div>'
+      +'<p class="kind-sub">종류마다 나갈 사람만 체크해 두세요. 체크를 뺀 사람은 그 종류 게임에 넣지 않아요.</p>'
+      +'<div class="ktabs" role="tablist" aria-label="게임 종류">'+tabs+'</div>'
+      +'<div class="kpool-hd"><b>'+kindLabel(tab)+'에 나갈 사람 ('+kindPicked(tab).length+'/'+el.length+'명)</b>'
+        +'<span class="klinks"><button class="cbtn" data-a="kall" data-v="1">모두 체크</button><button class="cbtn" data-a="kall" data-v="0">모두 빼기</button></span></div>'
+      +'<div class="kpeople">'+people+'</div>'
+      +poolMsg
+      +'</div>';
+
+    // ── 게임 순서 ──
+    var ORD=[{v:'mix',lb:'골고루 섞기',ds:'종류를 번갈아 배치'},{v:'mixfirst',lb:'혼복 먼저',ds:'혼복 → 남복 → 여복'},{v:'menfirst',lb:'남복·여복 먼저',ds:'남복·여복 → 혼복'}],ob='';
+    for(var oi=0;oi<ORD.length;oi++) ob+='<button data-a="korder" data-v="'+ORD[oi].v+'" aria-pressed="'+((S.kindOrder||'mix')===ORD[oi].v)+'">'+ORD[oi].lb+'<small>'+ORD[oi].ds+'</small></button>';
+    out+='<div class="kbox"><div class="lbl">게임 순서</div><div class="kseg">'+ob+'</div></div>';
+
+    var probs=kindProblems();
+    if(probs.length) out+='<div class="kwarn bad" style="margin-bottom:10px">⚠️ '+probs.join('<br>')+'</div>';
+  }
+
+  out+='<div class="brow">'
+    +'<button class="btn gho" data-a="mg1">← 참석자</button>'
+    +'<button class="btn pri" data-a="mgk" style="flex:1">대진표로 →</button>'
+    +'</div>';
+  return out;
 }
 
 function mStep2Html(){
@@ -2371,6 +2679,7 @@ function mStep2Html(){
         var topRow='<div class="court-top">'
           +'<span class="court-no" style="color:'+cc+'">'
             +'<span class="court-dot" style="background:'+cc+'"></span>'+cid+'코트</span>'
+          +kindChip(mt.kind)
           +'<span class="court-state'+stateCls+'">'+stateTxt+'</span>'
           +'</div>';
 
@@ -2472,7 +2781,9 @@ function mStep2Html(){
   var setupOpen=!hasMatches||S.setupOpen;
   var curMode=MODES[0];
   for(var mmi=0;mmi<MODES.length;mmi++) if(MODES[mmi].key===S.pairMode) curMode=MODES[mmi];
-  var railSum=curMode.lb+' · '+(S.numCourts||1)+'코트 '+(S.numGames||0)+'게임';
+  var railSum=curMode.lb+' · '+(S.numCourts||1)+'코트 '+(S.kindOn
+    ?'혼복'+(S.kindN.mix||0)+'·남복'+(S.kindN.men||0)+'·여복'+(S.kindN.wom||0)
+    :(S.numGames||0)+'게임');
 
   var rail='<div class="card" style="margin-bottom:0">'
     +(hasMatches
@@ -2489,7 +2800,7 @@ function mStep2Html(){
     +groupModeHtml
     +'<button class="btn pri" data-a="genmatches" style="width:100%;margin-bottom:10px">🏸 대진표 작성</button>'
     +'<div class="brow">'
-      +'<button class="btn gho" data-a="mg1">← 참석자</button>'
+      +'<button class="btn gho" data-a="mgsetup">← 게임 구성</button>'
       +(hasMatches?'<button class="btn pri" data-a="mg4">🏆 전적 '
         +'<span id="scored-cnt" style="font-weight:700;opacity:.85">'
         +(scoredCount()>0?'('+scoredCount()+')':'')+'</span></button>':'')
@@ -2910,6 +3221,7 @@ function render(){
     if(S.mStep===1){ bodyHtml=stepBar()+'<div class="card">'+mStep1Html()+'</div>'; }
     // 전적은 표라서 한 줄이 길어지면 눈이 멀리 가야 한다 — 읽기 좋은 폭으로 묶는다
     else if(S.mStep===3){ bodyHtml=stepBar()+'<div class="card narrow">'+mStep3Html()+'</div>'; }
+    else if(S.mStep===4){ bodyHtml=stepBar()+'<div class="card narrow">'+mStep4Html()+'</div>'; }
     // 대진표는 자체 2단 레이아웃을 쓰므로 카드로 감싸지 않는다
     else { bodyHtml=stepBar()+mStep2Html(); }
   }
@@ -3393,7 +3705,9 @@ function act(a,d){
     var remainSets=Math.max(1,S.numGames-maxBlock);
     var origGames=S.numGames;
     S.numGames=remainSets;
-    var rot=mkRotationSchedule();
+    var kindLeft=S.kindOn?kindRemaining(keptMatches):null;
+    if(kindLeft) remainSets=kindTotal(kindLeft);
+    var rot=mkSchedule(kindLeft);
     S.numGames=origGames;
     var tidOff=keptTeams.length>0?Math.max.apply(null,keptTeams.map(function(t){return t.id;}))+1:0;
     var midOff=keptMatches.length>0?Math.max.apply(null,keptMatches.map(function(m){return m.id;}))+1:0;
@@ -3421,7 +3735,21 @@ function act(a,d){
   else if(a==='mg1'){S.mStep=1;render();}
   else if(a==='mg2'){
     if(S.numCourts<1){toast('⚠️ 코트 수를 입력해주세요!');return;}
-    if(S.numGames<1){toast('⚠️ 게임 수를 입력해주세요!');return;}
+    S.mStep=4;render();
+  }
+  else if(a==='mgsetup'){S.mStep=4;S.swapSel=null;render();}
+  else if(a==='kon'){S.kindOn=d.v==='1';render();}
+  else if(a==='kinc'){var kk=d.k,nv=(S.kindN[kk]||0)+parseInt(d.v,10);S.kindN[kk]=Math.max(0,Math.min(KIND_MAX,nv));render();}
+  else if(a==='ktab'){S.kindTab=d.v;render();}
+  else if(a==='kpick'){var kt=S.kindTab||'mix';S.kindOff[kt]=S.kindOff[kt]||{};if(S.kindOff[kt][d.n])delete S.kindOff[kt][d.n];else S.kindOff[kt][d.n]=true;render();}
+  else if(a==='kall'){var ka=S.kindTab||'mix';S.kindOff[ka]={};if(d.v==='0')kindEligible(ka).forEach(function(p){S.kindOff[ka][p.name]=true;});render();}
+  else if(a==='korder'){S.kindOrder=d.v;render();}
+  else if(a==='mgk'){
+    // 게임 구성 → 대진표 (예전 '대진표 생성' 버튼과 같은 동작)
+    if(S.kindOn){var kp=kindProblems();if(kp.length){toast('⚠️ '+kp[0]);return;}}
+    else if(S.numGames<1){toast('⚠️ 게임 수를 입력해주세요!');return;}
+    // 이미 만든 대진표(점수 포함)는 지우지 않는다 — 바꾼 설정은 '대진표 작성'을 다시 눌러야 반영
+    if(S.matches.length>0){S.mStep=2;S.setupOpen=true;render();toast('바꾼 설정은 대진표 작성을 다시 누르면 반영돼요');return;}
     S.matches=[];S.teams=[];S.blockInfo=[];S.statsSaved=false;S.mStep=2;render();
   }
   else if(a==='sm'){S.pairMode=d.v;render();}
@@ -3429,10 +3757,12 @@ function act(a,d){
   else if(a==='mmode'){S.matchMode=d.v;render();}
   else if(a==='genmatches'||a==='rsf'){
     if(S.numCourts<1){toast('⚠️ 코트 수를 입력해주세요!');return;}
-    if(S.numGames<1){toast('⚠️ 게임 수를 입력해주세요!');return;}
+    if(S.kindOn){var kp2=kindProblems();if(kp2.length){toast('⚠️ '+kp2[0]);return;}}
+    else if(S.numGames<1){toast('⚠️ 게임 수를 입력해주세요!');return;}
     doTeams();
-    if(S.matchMode==='rotation'){
-      var rot=mkRotationSchedule();S.teams=rot.teams;S.matches=rot.matches;S.blockInfo=rot.blockInfo;
+    if(S.matchMode==='rotation'||S.kindOn){
+      var rot=mkSchedule();S.teams=rot.teams;S.matches=rot.matches;S.blockInfo=rot.blockInfo;
+      if(rot.left) toast('⚠️ 체크한 사람이 모자라 '+rot.left+'게임은 넣지 못했어요');
     } else {
       S.matches=mkMatches(S.teams);S.blockInfo=[];
     }
@@ -3445,7 +3775,7 @@ function act(a,d){
   else if(a==='mg4'){S.mStep=3;S.swapSel=null;render();}
   else if(a==='mgoto'){
     var st=parseInt(d.v,10);
-    if(st!==1&&S.matches.length===0){toast('먼저 대진표를 만들어 주세요');return;}
+    if(st!==1&&st!==4&&S.matches.length===0){toast('먼저 대진표를 만들어 주세요');return;}
     S.mStep=st;S.swapSel=null;render();
   }
   else if(a==='recview'){S.recView=d.v;render();}
@@ -3467,8 +3797,8 @@ function act(a,d){
     if(S.standby){S.restCount[S.standby.name]=(S.restCount[S.standby.name]||0)+1;}
     for(var i=0;i<S.teams.length;i++){var k=pk(S.teams[i].p1,S.teams[i].p2),found=false;for(var j=0;j<S.history.length;j++)if(S.history[j]===k){found=true;break;}if(!found)S.history.push(k);}
     S.round++;doTeams();
-    if(S.matchMode==='rotation'){
-      var rot=mkRotationSchedule();S.teams=rot.teams;S.matches=rot.matches;S.blockInfo=rot.blockInfo;
+    if(S.matchMode==='rotation'||S.kindOn){
+      var rot=mkSchedule();S.teams=rot.teams;S.matches=rot.matches;S.blockInfo=rot.blockInfo;
     } else {
       S.matches=mkMatches(S.teams);S.blockInfo=[];
     }
@@ -3478,6 +3808,7 @@ function act(a,d){
   else if(a==='rst'){
     S.standby=null;S.teams=[];S.matches=[];S.pairMode='random';
     S.history=[];S.round=1;S.dup=false;S.numGames=0;S.numCourts=1;S.matchMode='rotation';S.numRotations=10;S.groups={};S.groupNames=['1그룹','2그룹'];S.playerGroups={};S.restCount={};S.blockInfo=[];S.attendSearch='';S.groupMode='any';S.lateArrivals={};
+    restoreKindState({});
     S.statsSaved=false;S.recView='today';S.setupOpen=false;S.showFair=false; // 누적 전적(S.career)은 유지
     S.mStep=1;
     if(db) eventClearSession(); // Firebase에서 세션 삭제
