@@ -3,9 +3,9 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const html=fs.readFileSync(__dirname+'/../index.html','utf8');
 const start=html.indexOf('// 게임 구성 — 혼복·남복·여복 게임 수를 정해서 짜기'),end=html.indexOf('\nfunction mkMatches(ts){');
 assert.ok(start>0&&end>start,'게임 구성 코드 위치를 찾지 못함');
-const LV=['E-','E','E+','D-','D','D+','C-','C','C+','B-','B','B+','A-','A','A+','S-','S','S+'];
-const ROSTER=[['김도윤','남','A'],['이준서','남','B+'],['박지호','남','B'],['최민재','남','C+'],['정우진','남','C'],['강현우','남','C-'],['윤태민','남','D+'],['한성빈','남','D'],
- ['송하은','여','B'],['오서연','여','C+'],['임지유','여','C'],['서예린','여','C-'],['조수아','여','D+'],['신채원','여','D']].map(([name,gender,level])=>({name,gender,level}));
+const LV=['E','E+','D','D+','C','C+','B','B+','A','A+','S','S+'];
+const ROSTER=[['김도윤','남','A'],['이준서','남','B+'],['박지호','남','B'],['최민재','남','C+'],['정우진','남','C'],['강현우','남','C'],['윤태민','남','D+'],['한성빈','남','D'],
+ ['송하은','여','B'],['오서연','여','C+'],['임지유','여','C'],['서예린','여','C'],['조수아','여','D+'],['신채원','여','D']].map(([name,gender,level])=>({name,gender,level}));
 function setup(extra){
  const S={roster:ROSTER,selected:{},lateArrivals:{},numCourts:2,pairMode:'random',kindOn:true,kindN:{mix:4,men:3,wom:1},kindOff:{mix:{},men:{},wom:{}},kindOrder:'mix',...extra};
  ROSTER.forEach(p=>{S.selected[p.name]=true;});

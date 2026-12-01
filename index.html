@@ -512,30 +512,24 @@ body.light{--mix:#6A4BB5;--mix-soft:#EEE9F8;--men:#1F6FB2;--men-soft:#E3EFF9;--w
 // 상수
 // ══════════════════════════════════════════════════════════════════
 var LV=[
-  {key:'E-',sc:0,color:'#90a4ae'},{key:'E',sc:1,color:'#90a4ae'},{key:'E+',sc:2,color:'#90a4ae'},
-  {key:'D-',sc:3,color:'#4fc3f7'},{key:'D',sc:4,color:'#4fc3f7'},{key:'D+',sc:5,color:'#4fc3f7'},
-  {key:'C-',sc:6,color:'#66bb6a'},{key:'C',sc:7,color:'#66bb6a'},{key:'C+',sc:8,color:'#66bb6a'},
-  {key:'B-',sc:9,color:'#f1d035'},{key:'B',sc:10,color:'#f1d035'},{key:'B+',sc:11,color:'#f1d035'},
-  {key:'A-',sc:12,color:'#f18835'},{key:'A',sc:13,color:'#f18835'},{key:'A+',sc:14,color:'#f18835'},
-  {key:'S-',sc:15,color:'#f15555'},{key:'S',sc:16,color:'#f15555'},{key:'S+',sc:17,color:'#f15555'}
+  {key:'E',sc:0,color:'#90a4ae'},{key:'E+',sc:1,color:'#90a4ae'},
+  {key:'D',sc:2,color:'#4fc3f7'},{key:'D+',sc:3,color:'#4fc3f7'},
+  {key:'C',sc:4,color:'#66bb6a'},{key:'C+',sc:5,color:'#66bb6a'},
+  {key:'B',sc:6,color:'#f1d035'},{key:'B+',sc:7,color:'#f1d035'},
+  {key:'A',sc:8,color:'#f18835'},{key:'A+',sc:9,color:'#f18835'},
+  {key:'S',sc:10,color:'#f15555'},{key:'S+',sc:11,color:'#f15555'}
 ];
 var LV_INFO={
-  'E-':{short:'완전 입문',desc:'배드민턴을 시작한 지 얼마 안 됐어요.',details:['처음으로 라켓을 잡아보는 단계','기본 그립·자세를 배우는 중']},
   'E':{short:'아직 시작 단계',desc:'배드민턴을 처음 접하는 수준이에요.',details:['서브를 코트 안에 넣기 어려울 수 있어요','기본기(그립·자세)를 배우는 중','랠리를 3회 이상 이어가기 힘든 수준']},
   'E+':{short:'시작 단계 후반',desc:'기본기 시작 후반부예요.',details:['짧은 랠리는 가끔 이어짐','서브 성공률이 점점 올라가는 중']},
-  'D-':{short:'기본기 시작',desc:'기초 동작 초기예요.',details:['서브를 코트 안에 넣을 수 있음','짧은 랠리 시도 가능']},
   'D':{short:'기본기 익히는 중',desc:'기초 동작을 배우고 있는 단계예요.',details:['서브를 안정적으로 넣을 수 있음','짧은 랠리(5~10회) 가능','클리어·드롭 등 기본 샷을 시도할 수 있음','풋워크·포지션 개념을 익히는 중']},
   'D+':{short:'기본기 후반',desc:'기본기가 자리 잡혀가요.',details:['랠리가 안정적으로 이어짐','다양한 샷 시도 가능']},
-  'C-':{short:'입문 초반',desc:'동호회 입문 초기예요.',details:['게임 규칙을 알고 진행 가능','기본 샷 구사']},
   'C':{short:'어느 정도 칠 수 있음',desc:'동호회 입문 수준이에요.',details:['클리어·드롭·스매시를 기본적으로 구사','랠리를 어느 정도 이어갈 수 있음','경기 규칙을 알고 게임 진행 가능','코트 전체를 커버하기엔 아직 부족']},
   'C+':{short:'입문 후반',desc:'입문에서 중급으로 가는 단계예요.',details:['샷의 정확도가 올라감','복식 포지션을 이해하기 시작']},
-  'B-':{short:'중급 초반',desc:'동호회 중급 초기예요.',details:['안정적인 플레이','전술적 판단 시작']},
   'B':{short:'동호회 중간 수준',desc:'동호회 평균 수준이에요.',details:['안정적인 랠리와 다양한 샷 구사 가능','코트를 넓게 활용하는 플레이','스매시·헤어핀·푸시 등을 적절히 사용','복식 전술(앞뒤·좌우)을 이해하고 있음']},
   'B+':{short:'중급 후반',desc:'중급에서 상급으로 가는 단계예요.',details:['고급 샷 시도 가능','전술 응용력 향상']},
-  'A-':{short:'상급 초반',desc:'동호회 상급 초기예요.',details:['파워와 정확도 균형','코트 커버 범위 넓음']},
   'A':{short:'잘 치는 편',desc:'동호회 상위 수준이에요.',details:['강하고 정확한 스매시·드롭 구사','리시브가 안정적이고 수비 범위 넓음','전술적 판단으로 상대를 흔드는 플레이','체력·순발력을 바탕으로 한 압박 가능']},
   'A+':{short:'상급 후반',desc:'에이스급으로 가는 단계예요.',details:['거의 모든 샷 자유자재','경기 흐름 주도']},
-  'S-':{short:'최상위 초반',desc:'클럽 최상위 진입 단계예요.',details:['대회 입상권 실력','파트너를 리드하는 플레이']},
   'S':{short:'에이스 수준',desc:'클럽 최상위 수준이에요.',details:['압도적인 기술·체력·전술을 모두 갖춤','공식 동호인 대회 입상 경험 수준','거의 모든 샷을 자유자재로 구사','파트너를 리드하며 경기를 지배하는 수준']},
   'S+':{short:'최정상',desc:'최정상급이에요.',details:['전국 대회 수준','거의 모든 면에서 완성형']}
 };
@@ -688,6 +682,7 @@ function fbListen(){
     if(!active())return;
     var data=snap.val()||{};
     S.roster=Object.values(data).filter(function(p){return p&&p.name;});
+    S.roster.forEach(function(p){if(p.level)p.level=normLv(p.level);});
     sortRoster();render();
   },denied);
   db.ref('groupNames').on('value',function(snap){
@@ -808,8 +803,10 @@ function loadFirebase(){
 // ══════════════════════════════════════════════════════════════════
 function shuf(a){var r=a.slice(),i,j,t;for(i=r.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=r[i];r[i]=r[j];r[j]=t;}return r;}
 function pk(a,b){return[a.name,b.name].sort().join('||');}
-function lsc(p){for(var i=0;i<LV.length;i++)if(LV[i].key===p.level)return LV[i].sc;return 0;}
-function linfo(k){for(var i=0;i<LV.length;i++)if(LV[i].key===k)return LV[i];return LV[0];}
+// 예전에 저장된 '-' 등급(C- 등)은 '-'만 떼어 같은 글자 등급(C)으로 본다
+function normLv(k){return typeof k==='string'?k.replace(/-$/,''):k;}
+function lsc(p){var k=normLv(p.level);for(var i=0;i<LV.length;i++)if(LV[i].key===k)return LV[i].sc;return 0;}
+function linfo(k){k=normLv(k);for(var i=0;i<LV.length;i++)if(LV[i].key===k)return LV[i];return LV[0];}
 function hasDup(ts,h){var i,j,key;h=h||S.history;for(i=0;i<ts.length;i++){key=pk(ts[i].p1,ts[i].p2);for(j=0;j<h.length;j++)if(h[j]===key)return true;}return false;}
 function pairUp(arr){var t=[];for(var i=0;i<arr.length-1;i+=2)t.push({id:i/2,p1:arr[i],p2:arr[i+1]});return t;}
 function getSelected(){
@@ -2542,7 +2539,7 @@ function mStep4Html(){
     for(var pi=0;pi<el.length;pi++){
       var p=el[pi],on=!off[p.name];
       people+='<button class="kperson" data-a="kpick" data-n="'+p.name+'" aria-pressed="'+on+'">'
-        +'<span class="kbox-ck">'+(on?'✓':'')+'</span><span class="knm">'+p.name+'</span><span class="kg '+(pGender(p)==='여'?'k-wom':'k-men')+'">'+pGender(p)+'</span><span class="klv">'+p.level+'</span></button>';
+        +'<span class="kbox-ck">'+(on?'✓':'')+'</span><span class="knm">'+p.name+'</span><span class="kg '+(pGender(p)==='여'?'k-wom':'k-men')+'">'+pGender(p)+'</span><span class="klv">'+normLv(p.level)+'</span></button>';
     }
     var sh=kindShortage(tab),nTab=S.kindN[tab]||0;
     var poolMsg=!el.length?'<div class="kwarn bad">이 종류에 나갈 수 있는 참석자가 없어요</div>'
@@ -3563,7 +3560,7 @@ function act(a,d){
     S.rSelected={};S.rSelectMode=false;
     fbSaveRoster();
   }
-  else if(a==='redp'){var i=parseInt(d.i),p=S.roster[i];S.rEditIdx=i;S.rEditName=p.name;S.rEditGender=p.gender||'남';S.rEditLevel=p.level;render();}
+  else if(a==='redp'){var i=parseInt(d.i),p=S.roster[i];S.rEditIdx=i;S.rEditName=p.name;S.rEditGender=p.gender||'남';S.rEditLevel=normLv(p.level);render();}
   else if(a==='resg'){S.rEditGender=d.v;render();}
   else if(a==='resl'){S.rEditLevel=d.v;render();}
   else if(a==='resv'){
